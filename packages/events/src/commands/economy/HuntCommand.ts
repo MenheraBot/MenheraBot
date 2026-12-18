@@ -200,7 +200,10 @@ const executeHuntCommand = async (
 
   const droppedItem = dropHuntItem(user.inventory, user.inUseItems, selection);
 
-  if (!droppedItem) return;
+  if (!droppedItem) {
+    userRepository.invalidateUserCache(ctx.user.id);
+    return;
+  }
 
   await userRepository.updateUserWithSpecialData(ctx.user.id, {
     $push: { inventory: { id: droppedItem } },
